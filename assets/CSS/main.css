@@ -707,11 +707,12 @@ main .sect-prima .prima-subcontainer__inner {
   overflow: visible;
 }
 main .sect-prima .prima-subcontainer__wireframectnr {
+  margin: 0 auto;
   position: relative;
+  height: 650px;
   width: 100%;
   min-width: 1200px;
   max-width: 1440px;
-  height: 650px;
   overflow: hidden;
   border-radius: 15px;
 }
@@ -724,23 +725,20 @@ main .sect-prima .prima-subcontainer__wireframectnr {
     overflow: hidden;
   }
 }
-main .sect-prima .prima-subcontainer__wireframepict {
-  opacity: 0;
+main .sect-prima .prima-subcontainer .hero {
   position: relative;
   margin: 0;
   padding: 0;
+  z-index: 0;
+  height: 650px;
   width: 100%;
   min-width: 1200px;
   max-width: 1440px;
-  height: 650px;
-  overflow: hidden;
-  z-index: 0;
-  animation: revealUi 2s ease 1.5s 1 normal forwards;
 }
 @media (max-width: 600px) {
-  main .sect-prima .prima-subcontainer__wireframepict {
+  main .sect-prima .prima-subcontainer .hero {
     max-width: 375px;
-    min-width: 200px;
+    min-width: 100%;
     height: 350px;
     width: auto;
     overflow: hidden;
