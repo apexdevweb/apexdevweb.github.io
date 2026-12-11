@@ -265,7 +265,7 @@ body {
     text-align: center;
     mix-blend-mode: difference;
     @include mixins.breakpoint(medium) {
-      top: 30%;
+      top: 20%;
       left: 45%;
       height: 2vh;
       width: 27vw;
@@ -712,8 +712,8 @@ body {
               flex-flow: column nowrap;
             }
             & img {
-              height: auto;
-              width: auto;
+              height: 250px;
+              width: 350px;
               object-fit: cover;
               border-radius: 50%;
               filter: grayscale(100%) drop-shadow(0px 0px 5px #fff);

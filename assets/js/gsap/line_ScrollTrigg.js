@@ -24,7 +24,7 @@
       trigger: sectionPrima,
       start: "top top",
       end: "+=900",
-      scrub: 3,
+      scrub: 2,
       pin: true,
       pinSpacing: true,
       anticipatePin: 1,

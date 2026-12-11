@@ -4,6 +4,7 @@
 
 .line-container {
   position: relative;
+  margin-top: 0;
   margin-right: 50px;
   width: 100%;
   // aspect-ratio: 1402 / 857; // verrouille le ratio -> plus de déformation possible
@@ -44,7 +45,9 @@
   width: 220px;
   height: 220px;
   border: 2px dashed #fff;
-  transform: translate(-50%, -50%);
+  top: 0;
+  left: 19vw;
+  transform: translate(-31%, -50%);
   z-index: 2;
   opacity: 0;
   backdrop-filter: blur(5px);
