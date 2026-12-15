@@ -19,14 +19,14 @@ main .sect-prima .slider-wrapper .morph-container .globale-service {
   justify-content: stretch;
 }
 
-body .cursor__effect, body .cipher-ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .choice__cost__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__foot, main .sect-prima, .tt-origin-point, .sect__eco, .sect__eco .contact__form, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr .sector__details, .sect__eco .contact__form .validate__ctnr, #transition-overlay {
+body .cursor__effect, body .cipher-ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .choice__cost__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__foot, main .sect-prima, .sect__eco, .sect__eco .contact__form, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr .sector__details, .sect__eco .contact__form .validate__ctnr, #transition-overlay {
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
   justify-content: center;
 }
 
-body .access__container, body .access__container .primary__title__ctnr, body .access__container .access__sub__ctnr, body main .sect__beta, body main .sect__alpha, body main .sect__beta .project-wrapper, body main .sect__beta .project-wrapper .project-el__sub-ctnr, body main .sect__ceta, body main .sect__ceta .description__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr .budget-separ__ctnr .budget__standard__ctnr, body main .sect__ceta .description__ctnr .dl__ctnr, body .main__footer, .sect__delta {
+body .access__container, body .access__container .primary__title__ctnr, body .access__container .access__sub__ctnr, body main .sect__beta, body main .sect__alpha, body main .sect__beta .project-wrapper, body main .sect__beta .project-wrapper .project-el__sub-ctnr, body main .sect__ceta, body main .sect__ceta .description__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr .budget-separ__ctnr .budget__standard__ctnr, body main .sect__ceta .description__ctnr .dl__ctnr, body .main__footer, main .sect-prima .prima-subcontainer .skills-container, .sect__delta {
   display: flex;
   flex-flow: column nowrap;
   align-items: center;
@@ -40,7 +40,7 @@ body main .sect__ceta .description__ctnr .description__title__ctnr, body main .s
   justify-content: space-evenly;
 }
 
-body header, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr, body main .sect__ceta .description__ctnr .model__container, main .sect-prima .prima-subcontainer, main .sect-prima .slider-wrapper {
+body header, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr, body main .sect__ceta .description__ctnr .model__container, main .sect-prima .prima-subcontainer, main .sect-prima .slider-wrapper, .line-container {
   display: flex;
   flex-flow: row nowrap;
   align-items: flex-start;
@@ -54,7 +54,7 @@ body main .sect__ceta .description__ctnr .description__sub__ctnr {
   justify-content: flex-start;
 }
 
-body header .uxui__container a, body main .main___ruler--ctnr, body main .main___ruler--ctnr .ruler, body main .main___ruler--ctnr .ruler .mask, body main .main___ruler--ctnr .ruler .lines, body main .sect__beta .project-wrapper .project-el, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr, .sect__delta .selected__choice__ctnr, .sect__delta .choice__sub__ctnr, .sect__eco .contact__form .main__input__ctnr {
+body header .uxui__container a, body main .main___ruler--ctnr, body main .main___ruler--ctnr .ruler, body main .main___ruler--ctnr .ruler .mask, body main .main___ruler--ctnr .ruler .lines, body main .sect__beta .project-wrapper .project-el, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr, .line-container__info, .sect__delta .selected__choice__ctnr, .sect__delta .choice__sub__ctnr, .sect__eco .contact__form .main__input__ctnr {
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
@@ -90,7 +90,7 @@ body .access__container .primary__title__ctnr .primary__title, body .access__con
   letter-spacing: 2px;
 }
 
-body .access__container .primary__title__ctnr .secondary__title, body .access__container .access__sub__ctnr .access__link, body header .uxui__container, body header .uxui__container .title__uixui, body header .uxui__container a, body header .tools__wrapper .tools__txt__container, body main .sect__alpha .service__title, body main .sect__beta .project__title, body main .sect__beta .project__info, body main .sect__beta .project-wrapper .project-el__details-info, body main .sect__beta .project-wrapper .project-el__details-mini, body main .sect__beta .project-wrapper .project-el__title-el, body main .sect__beta .project-wrapper .project-el__txt-el, body main .sect__beta .project-wrapper .project-el__txt-link, body main .sect__ceta .description__ctnr .description__title__ctnr .description__title, body main .sect__ceta .description__ctnr .description__title__ctnr .description__sub__title, body main .sect__ceta .description__ctnr .description__txt, body main .sect__ceta .description__ctnr .budget__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr .budget-separ__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .choice__cost__ctnr .fast__choice__txt, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__title__ctnr .choice__first__title, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__foot .choice__btn, body main .sect__ceta .description__ctnr .dl__ctnr .free__pack, body .main__footer .footer__sub__ctnr .copy__tag, main .sect-prima .slider-wrapper__titlesvg, main .sect-prima .slider-wrapper .morph-container .morphing-txt, main .sect-prima .slider-wrapper .morph-container__code .coding-rank, main .sect-prima .slider-wrapper .morph-container .globale-service__txt, .tt-origin-point, .tt-bubble, .sect__delta .selected__choice__ctnr .choice__el, .sect__delta .choice__sub__ctnr .sector__ctnr, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr .sector__details .sector__details--txt, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr input[type=text],
+body .access__container .primary__title__ctnr .secondary__title, body .access__container .access__sub__ctnr .access__link, body header .uxui__container, body header .uxui__container .title__uixui, body header .uxui__container a, body header .tools__wrapper .tools__txt__container, body main .sect__alpha .service__title, body main .sect__beta .project__title, body main .sect__beta .project__info, body main .sect__beta .project-wrapper .project-el__details-info, body main .sect__beta .project-wrapper .project-el__details-mini, body main .sect__beta .project-wrapper .project-el__title-el, body main .sect__beta .project-wrapper .project-el__txt-el, body main .sect__beta .project-wrapper .project-el__txt-link, body main .sect__ceta .description__ctnr .description__title__ctnr .description__title, body main .sect__ceta .description__ctnr .description__title__ctnr .description__sub__title, body main .sect__ceta .description__ctnr .description__txt, body main .sect__ceta .description__ctnr .budget__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .main-separ__ctnr .budget-separ__ctnr, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .choice__cost__ctnr .fast__choice__txt, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__title__ctnr .choice__first__title, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__foot .choice__btn, body main .sect__ceta .description__ctnr .dl__ctnr .free__pack, body .main__footer .footer__sub__ctnr .copy__tag, main .sect-prima .prima-subcontainer .skills-container .skills-title, main .sect-prima .slider-wrapper__titlesvg, main .sect-prima .slider-wrapper .morph-container .morphing-txt, main .sect-prima .slider-wrapper .morph-container__code .coding-rank, main .sect-prima .slider-wrapper .morph-container .globale-service__txt, .line-container .info-txt, .sect__delta .selected__choice__ctnr .choice__el, .sect__delta .choice__sub__ctnr .sector__ctnr, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr .sector__details .sector__details--txt, .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr input[type=text],
 .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr input[type=email],
 .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr input[type=tel],
 .sect__eco .contact__form .main__input__ctnr .submain__input__ctnr textarea {
@@ -101,7 +101,7 @@ body .access__container .primary__title__ctnr .secondary__title, body .access__c
   letter-spacing: 2px;
 }
 
-body .cipher-ctnr__el, main .sect-prima .slider-wrapper .stat-container__info, main .sect-prima .slider-wrapper .morph-container__code .coding-container .code__el {
+body .cipher-ctnr__el, main .sect-prima .prima-subcontainer .skills-container__el, main .sect-prima .slider-wrapper .stat-container__info, main .sect-prima .slider-wrapper .morph-container__code .coding-container .code__el {
   font-family: "Google Sans Code", monospace;
   font-optical-sizing: auto;
   font-weight: 400;
@@ -109,7 +109,7 @@ body .cipher-ctnr__el, main .sect-prima .slider-wrapper .stat-container__info, m
   letter-spacing: 2px;
 }
 
-body .access__container .access__sub__ctnr .access__link:hover, body header .uxui__container .title__uixui, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__foot .choice__btn:hover, body main .sect__ceta .description__ctnr .dl__ctnr .free__pack:hover, .sect__eco .contact__form .validate__ctnr .validate__btn:hover, .dl__sub__ctnr .dl__item {
+body .access__container .access__sub__ctnr .access__link:hover, body main .sect__ceta .description__ctnr .budget__ctnr .fast__choice__ctnr .fast__choice .choice__foot .choice__btn:hover, body main .sect__ceta .description__ctnr .dl__ctnr .free__pack:hover, .sect__eco .contact__form .validate__ctnr .validate__btn:hover, .dl__sub__ctnr .dl__item {
   color: transparent;
   background: radial-gradient(circle at 15% 50%, #a0d9f2, #cbd6ff, #fde4d5, #faf0e4, #f8f9f0, #ffffff);
   background-clip: text;
@@ -567,10 +567,9 @@ canvas {
 
 .line-container {
   position: relative;
-  margin-top: 0;
-  margin-right: 50px;
-  width: 100%;
-  height: 650px;
+  margin: 0 0 0 0;
+  height: 500px;
+  width: 70%;
   overflow: visible;
   z-index: 99;
 }
@@ -586,84 +585,52 @@ canvas {
     aspect-ratio: 1402/857;
   }
 }
-.tree-svg {
-  position: absolute;
-  left: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 99;
-  filter: drop-shadow(0px 0px 5px #fff);
-}
-
-.tt-origin-point {
-  text-align: center;
-  font-size: 1.2rem;
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 2px dashed #fff;
-  top: 0;
-  left: 19vw;
-  transform: translate(-31%, -50%);
-  z-index: 2;
-  opacity: 0;
-  backdrop-filter: blur(5px);
-  background-color: rgba(0, 0, 0, 0.662);
-  color: #ffffff !important;
-}
-@media (max-width: 412px) {
-  .tt-origin-point {
-    width: 160px;
-    height: 160px;
-    font-size: 0.7rem;
-  }
-}
-.tt-origin-point__txt {
-  line-height: 1.3;
-  color: #fff;
-  display: block;
-}
-
-.tt-origin-point {
-  top: 56.1%;
-  left: -16.5%;
+.line-container__info {
+  margin: 120px 0 0 0;
+  height: auto;
+  width: auto;
 }
 @media (max-width: 600px) {
-  .tt-origin-point {
-    height: 15vh;
-    top: 71%;
-    left: 57%;
+  .line-container__info {
+    display: none;
   }
 }
-
-.tt-bubble {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  padding: 8px 14px;
-  border: 2px solid #fff;
-  border-radius: 4px;
-  background: #111;
+.line-container .info-txt {
+  font-size: 3.5rem;
   color: #fff;
-  font-size: 0.8rem;
+  margin: auto;
+  width: 8ch;
   font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-}
-@media (max-width: 412px) {
-  .tt-bubble {
-    padding: 5px 9px;
-    font-size: 0.55rem;
-  }
+  letter-spacing: -5px;
+  line-height: 40px;
+  text-transform: uppercase;
 }
 @media (max-width: 600px) {
-  .tt-bubble {
-    font-size: 0.5rem;
-    z-index: 999;
+  .line-container .info-txt {
+    margin: auto;
+    font-size: 1rem;
+    letter-spacing: -1px;
+    line-height: 12px;
   }
 }
+.line-container .circuit-svg {
+  display: block;
+  height: auto;
+  width: 100vw;
+  aspect-ratio: 1570/960;
+  z-index: -1;
+  transform: translateX(-5%);
+}
+@media (max-width: 600px) {
+  .line-container .circuit-svg {
+    margin-top: 10vh;
+    z-index: 0;
+  }
+}
+.line-container .circuit-svg .pcb-trace {
+  filter: drop-shadow(0px 0px 3px #fff);
+}
+
 .title-frame {
   position: relative;
   height: 199px;
@@ -683,6 +650,7 @@ canvas {
 main .sect-prima {
   height: auto;
   width: 100%;
+  position: relative;
 }
 @media (max-width: 600px) {
   main .sect-prima {
@@ -706,11 +674,65 @@ main .sect-prima .prima-subcontainer {
     place-content: center space-evenly;
   }
 }
+main .sect-prima .prima-subcontainer .skills-container {
+  position: absolute;
+  top: 0;
+  left: 48%;
+  height: 590px;
+  width: 50vw;
+}
+@media (max-width: 600px) {
+  main .sect-prima .prima-subcontainer .skills-container {
+    left: 0;
+    width: 100%;
+  }
+}
+main .sect-prima .prima-subcontainer .skills-container .skills-title {
+  list-style-type: none;
+  position: relative;
+  top: 0;
+  left: 28%;
+  transform: translate(-50%, -50%);
+  font-size: 8rem;
+  color: #fff;
+  margin: auto;
+  font-weight: 600;
+  letter-spacing: -5px;
+  line-height: 40px;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+  z-index: 999;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  main .sect-prima .prima-subcontainer .skills-container .skills-title {
+    font-size: 3rem;
+    left: 15%;
+  }
+}
+main .sect-prima .prima-subcontainer .skills-container__el {
+  font-size: 1.2rem;
+  position: absolute;
+  list-style-type: none;
+  color: #ff5e00;
+  background-color: #000;
+  font-weight: 300;
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #fff;
+  z-index: 999;
+}
+@media (max-width: 600px) {
+  main .sect-prima .prima-subcontainer .skills-container__el {
+    font-size: 0.7rem;
+  }
+}
 main .sect-prima .prima-subcontainer__inner {
   overflow: visible;
 }
 main .sect-prima .prima-subcontainer__wireframectnr {
   position: relative;
+  padding: 0;
   top: 0;
   left: 0;
   height: 650px;
@@ -725,6 +747,7 @@ main .sect-prima .prima-subcontainer__wireframectnr {
     height: 350px;
     width: auto;
     overflow: hidden;
+    z-index: 998;
   }
 }
 main .sect-prima .prima-subcontainer .hero {
@@ -732,9 +755,9 @@ main .sect-prima .prima-subcontainer .hero {
   margin: 0;
   padding: 0;
   z-index: 0;
-  height: 650px;
+  object-fit: cover;
+  height: 100%;
   width: 100%;
-  background: transparent;
 }
 @media (max-width: 600px) {
   main .sect-prima .prima-subcontainer .hero {
@@ -743,6 +766,7 @@ main .sect-prima .prima-subcontainer .hero {
     height: 350px;
     width: auto;
     overflow: hidden;
+    z-index: 999;
   }
 }
 main .sect-prima .prima-subcontainer__separate {
@@ -1310,12 +1334,11 @@ body header .uxui__container {
   }
 }
 body header .uxui__container .title__uixui {
+  color: #fff;
   margin: 0 0 0 1vw;
   font-size: 7rem;
   filter: drop-shadow(0px 0px 8px #000);
   mix-blend-mode: difference;
-  opacity: 0;
-  animation: revealUi 2s ease 1s 1 normal forwards;
 }
 @media (max-width: 600px) {
   body header .uxui__container .title__uixui {
@@ -1345,7 +1368,7 @@ body header .uxui__container hr {
   background-color: #fff;
   opacity: 0;
   mix-blend-mode: difference;
-  animation: revealUi 2s ease 1.5s 1 normal forwards;
+  animation: revealUi 3s ease 2.6s 1 normal forwards;
 }
 @media (max-width: 600px) {
   body header .uxui__container hr {

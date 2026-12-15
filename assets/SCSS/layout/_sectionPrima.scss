@@ -8,6 +8,7 @@ main {
     @extend %reset-marg-pad, %displayed-column-center;
     height: auto;
     width: 100%;
+    position: relative;
     @include mixins.breakpoint(medium) {
       display: flex;
       flex-flow: column nowrap;
@@ -30,11 +31,68 @@ main {
       }
       @include mixins.breakpoint(large) {
       }
+      & .skills-container {
+        @extend %displayed-column-evenly;
+        position: absolute;
+        top: 0;
+        left: 48%;
+        height: 590px;
+        width: 50vw;
+        @include mixins.breakpoint(medium) {
+          left: 0;
+          width: 100%;
+        }
+        @include mixins.breakpoint(large) {
+        }
+        & .skills-title {
+          @extend %typo-standar;
+          list-style-type: none;
+          position: relative;
+          top: 0;
+          left: 28%;
+          transform: translate(-50%, -50%);
+          font-size: 8rem;
+          color: #fff;
+          margin: auto;
+          font-weight: 600;
+          letter-spacing: -5px;
+          line-height: 40px;
+          text-transform: uppercase;
+          mix-blend-mode: difference;
+          z-index: 999;
+          text-align: center;
+          @include mixins.breakpoint(medium) {
+          font-size: 3rem;
+          left: 15%;
+          }
+          @include mixins.breakpoint(large) {
+          }
+        }
+        &__el {
+          @extend %typo-code;
+          font-size: variables.$typo-size-small;
+          position: absolute;
+          list-style-type: none;
+          color: #ff5e00;
+          background-color: #000;
+          font-weight: 300;
+          padding: 5px;
+          border-radius: 5px;
+          border: 1px solid #fff;
+          z-index: 999;
+          @include mixins.breakpoint(medium) {
+            font-size: 0.7rem;
+            }
+            @include mixins.breakpoint(large) {
+            }
+        }
+      }
       &__inner {
         overflow: visible;
       }
       &__wireframectnr {
         position: relative;
+        padding: 0;
         top: 0;
         left: 0;
         height: 650px;
@@ -47,6 +105,7 @@ main {
           height: 350px;
           width: auto;
           overflow: hidden;
+          z-index: 998;
         }
         @include mixins.breakpoint(large) {
         }
@@ -56,15 +115,16 @@ main {
         margin: 0;
         padding: 0;
         z-index: 0;
-        height: 650px;
+        object-fit: cover;
+        height: 100%;
         width: 100%;
-        background: transparent;
         @include mixins.breakpoint(medium) {
           max-width: 375px;
           min-width: 100%;
           height: 350px;
           width: auto;
           overflow: hidden;
+          z-index: 999;
         }
         @include mixins.breakpoint(large) {
         }
@@ -304,7 +364,7 @@ main {
             }
           }
           & .coding-rank {
-            @extend %typo-standar ;
+            @extend %typo-standar;
             padding-right: 15px;
             text-align: right;
             line-height: 60px;

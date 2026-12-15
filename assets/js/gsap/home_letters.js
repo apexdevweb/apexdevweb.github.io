@@ -266,3 +266,18 @@ gsap.from(splitk.chars, {
   },
   ease: "expo.inOut",
 });
+const uiTitle = document.querySelectorAll(".title__uixui");
+  let splitM = new SplitText(uiTitle, { 
+    type: "chars, words, lines" 
+  });
+  gsap.from(splitM.chars, {
+    delay: 3.5,
+    filter: "blur(25px)",
+    y: -15,
+    transformOrigin: "top top",
+    scaleY: 0,
+    duration: 0.8,
+    opacity: 0,
+    stagger: 0.01,
+    ease: "expo.inOut",
+  });

@@ -1,89 +1,185 @@
-(() => {
-  const sectionPrima = document.querySelector(".sect-prima");
-  const container = document.querySelector(".line-container");
-  if (!sectionPrima || !container) return;
+window.addEventListener("DOMContentLoaded", () => {
+  const PRIMA_CONTAINER = document.querySelector(".sect-prima");
+  const SKILLS_TITLE = document.querySelector(".skills-title");
+  const SKILLS_EL = document.querySelectorAll(".skills-container__el");
+  const infoLetters = document.querySelector(".info-txt");
+  const wrapper = document.querySelector(".line-container");
+  const svg = wrapper.querySelector("svg");
+  const paths = gsap.utils.toArray(svg.querySelectorAll(".pcb-trace"));
+  const mainTrace = svg.querySelector("#pcb-trace-120");
+  const smallTraces = paths.filter((p) => p !== mainTrace);
+  const SCRAMBLE_SYMBOLE = "!@#$%^&*()-_=+<>?/[]{}";
 
-  const paths = container.querySelectorAll(".tt-seg");
-  const bubbles = container.querySelectorAll(".tt-bubble");
-  const originPoint = container.querySelector(".tt-origin-point");
+  const SK_EL_POSITIONS = {
+    mobile: [
+      { top: 8, left: 8 },
+      { top: 2, left: 40 },
+      { top: 12, left: 45 },
+      { top: 25, left: 60 },
+      { top: 40, left: 8 },
+      { top: 37, left: 65 },
+      { top: 50, left: 30 },
+      { top: 26, left: 3 },
+    ],
+    desktop: [
+      { top: 8, left: 20 },
+      { top: 5, left: 48 },
+      { top: 12, left: 70 },
+      { top: 40, left: 78 },
+      { top: 50, left: 5 },
+      { top: 68, left: 5 },
+      { top: 80, left: 65 },
+      { top: 28, left: 8 },
+    ],
+  };
+  function buildSkillsTimeline(positions) {
+    const tl_sk = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".sect-prima",
+        start: "top top",
+        end: "+=500",
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        scrub: 3,
+        markers: true,
+      },
+    });
 
-  // --- Préparation : tous les tracés cachés au départ ---
+    SKILLS_EL.forEach((sk_el, index) => {
+      const pos = positions[index];
+      if (!pos) return;
+      tl_sk.fromTo(
+        sk_el,
+        { top: "50%", left: "50%", xPercent: -50, yPercent: -50, opacity: 0 },
+        {
+          top: `${pos.top}%`,
+          left: `${pos.left}%`,
+          xPercent: 0,
+          yPercent: 0,
+          opacity: 1,
+          ease: "expo.inOut",
+          duration: 1,
+        },
+        0
+      );
+      tl_sk.to(
+        sk_el,
+        {
+          scrambleText: {
+            text: "{original}",
+            chars: SCRAMBLE_SYMBOLE,
+            revealDelay: 0.5,
+            speed: 0.4,
+          },
+          duration: 1,
+        },
+        0
+      );
+    });
+    return tl_sk;
+  }
+  const mm = gsap.matchMedia();
+  mm.add("(max-width: 600px)", () => {
+    buildSkillsTimeline(SK_EL_POSITIONS.mobile);
+  });
+  mm.add("(min-width: 601px)", () => {
+    buildSkillsTimeline(SK_EL_POSITIONS.desktop);
+  });
+
+  //====================================================================================//
+  //====================================================================================//
+  //====================================================================================//
+  //SPLIT DE TEXT
+  let splitInfo = new SplitText(infoLetters, {
+    type: "chars, words, lines",
+  });
+  gsap.from(splitInfo.words, {
+    delay: 3.5,
+    filter: "blur(25px)",
+    y: 15,
+    transformOrigin: "bottom bottom",
+    scaleY: 0,
+    duration: 0.6,
+    opacity: 0,
+    stagger: 0.01,
+  });
+  let splitSkills = new SplitText(SKILLS_TITLE, {
+    type: "chars, words, lines",
+  });
+  gsap.from(splitSkills.chars, {
+    delay: 3.5,
+    filter: "blur(25px)",
+    x: 15,
+    transformOrigin: "right",
+    scaleX: 0,
+    duration: 0.6,
+    stagger: 0.01,
+  });
+  gsap.to(splitSkills.chars, {
+    filter: "blur(25px)",
+    y: 15,
+    transformOrigin: "bottom",
+    scaleY: 0,
+    duration: 0.6,
+    opacity: 0,
+    stagger: 0.01,
+    scrollTrigger: {
+      trigger: PRIMA_CONTAINER,
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 2,
+    },
+    ease: "expo.inOut",
+  });
+  //SPLIT DE TEXT FIN
+  // 1. État initial : contour seul, tracé "caché"
   paths.forEach((path) => {
     const length = path.getTotalLength();
-    gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+    path.setAttribute("vector-effect", "non-scaling-stroke");
+    gsap.set(path, {
+      fill: "rgba(255,255,255,0)",
+      stroke: "#ffffff",
+      strokeWidth: 1.2,
+      strokeDasharray: length,
+      strokeDashoffset: length,
+    });
   });
-  gsap.set(bubbles, { autoAlpha: 0, scale: 0.8 });
-  gsap.set(originPoint, { autoAlpha: 0, scale: 0 });
 
-  const getPath = (cls) => container.querySelector(`.${cls}`);
-  const getBubble = (n) => container.querySelector(`.tt-bubble[data-n="${n}"]`);
+  // 2. Timeline au chargement (sans ScrollTrigger)
+  const tlDrawing = gsap.timeline({
+    delay: 5.3, // Optionnel : léger délai pour laisser la page s'afficher proprement
+  });
 
-  // --- Timeline unique : pin de la section + dessin de l'arbre ---
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: sectionPrima,
-      start: "top top",
-      end: "+=900",
-      scrub: 2,
-      pin: true,
-      pinSpacing: true,
-      anticipatePin: 1,
-      // markers: true,
+  // Grand tracé en premier
+  tlDrawing.to(mainTrace, {
+    strokeDashoffset: 0,
+    ease: "power2.inOut",
+    duration: 1.2,
+  });
+
+  // Petits tracés en cascade
+  tlDrawing.to(
+    smallTraces,
+    {
+      strokeDashoffset: 0,
+      ease: "expo.inOut",
+      duration: 0.2,
+      stagger: { each: 0.03, from: "start" },
     },
-  });
+    "-=1.5"
+  );
 
-  const drawLine = (path, dur = 0.4) =>
-    tl.to(path, { strokeDashoffset: 0, ease: "none", duration: dur });
-
-  const popBubble = (bubble, pos = "<") =>
-    tl.to(bubble, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, pos);
-
-  // 1. Segment tout en haut du tronc (départ)
-  drawLine(getPath("tt-seg4"), 0.3);
-
-  // 2. Branche vers bulles 7 et 8 (en haut)
-  drawLine(getPath("tt-branch78"), 0.35);
-  drawLine(getPath("tt-b7"), 0.35);
-  popBubble(getBubble(7));
-  drawLine(getPath("tt-b8"), 0.35);
-  popBubble(getBubble(8));
-
-  // 3. Segment 3 du tronc, puis branche vers 4
-  drawLine(getPath("tt-seg3"), 0.35);
-  drawLine(getPath("tt-b4"), 0.35);
-  popBubble(getBubble(4));
-
-  // 4. Segment 2 du tronc, puis branche vers 3
-  drawLine(getPath("tt-seg2"), 0.35);
-  drawLine(getPath("tt-b3"), 0.35);
-  popBubble(getBubble(3));
-
-  // 5. Segment 1 du tronc, puis branche vers 5 et 6
-  drawLine(getPath("tt-seg1"), 0.35);
-  drawLine(getPath("tt-branch56"), 0.35);
-  drawLine(getPath("tt-b5"), 0.35);
-  popBubble(getBubble(5));
-  drawLine(getPath("tt-b6"), 0.35);
-  popBubble(getBubble(6));
-
-  // 6. Segment 0 du tronc (dernier morceau, en bas)
-  drawLine(getPath("tt-seg0"), 0.35);
-
-  // 7. Descente diagonale vers le point de branchement bas
-  drawLine(getPath("tt-toTrunk"), 0.6);
-
-  // 8. Branches vers bulles 1 et 2
-  drawLine(getPath("tt-b1"), 0.4);
-  popBubble(getBubble(1));
-  drawLine(getPath("tt-b2"), 0.4);
-  popBubble(getBubble(2));
-
-  // 9. Ligne finale vers le point d'origine
-  drawLine(getPath("tt-origin"), 0.5);
-
-  // 10. Point d'origine apparaît en dernier
-  tl.to(originPoint, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" });
-
-  // --- Recalcul final ---
-  window.addEventListener("load", () => ScrollTrigger.refresh());
-})();
+  // 3. Remplissage final
+  tlDrawing.to(
+    paths,
+    {
+      fill: "rgba(255,255,255,1)",
+      stroke: "rgba(255,255,255,0)",
+      duration: 1,
+      ease: "expo.inOut",
+    },
+    ">-0.2"
+  );
+  //text skills
+});

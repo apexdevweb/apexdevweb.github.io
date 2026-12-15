@@ -3,17 +3,14 @@
 @use "../components/mixins";
 
 .line-container {
+  @extend %displayed-row-evenly;
   position: relative;
-  margin-top: 0;
-  margin-right: 50px;
-  width: 100%;
-  // aspect-ratio: 1402 / 857; // verrouille le ratio -> plus de déformation possible
-  height: 650px;
+  margin: 0 0 0 0;
+  height: 500px;
+  width: 70%;
   overflow: visible;
   z-index: 99;
-  // Ajustement petits écrans (ex. Galaxy A57 : résolution 1080x2340px physiques,
-  // DPR ~3 -> largeur CSS effective ~360px). max-width: 412px couvre la plupart
-  // des smartphones Android récents (Galaxy A-series, Pixel, etc.)
+  // background-color: #333;
   @media (max-width: 412px) {
     margin-right: 0;
     height: 380px;
@@ -24,86 +21,48 @@
   }
   @include mixins.breakpoint(large) {
   }
-}
-
-.tree-svg {
-  position: absolute;
-  left: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 99;
-  filter: drop-shadow(0px 0px 5px #fff);
-}
-
-.tt-origin-point {
-  @extend %typo-standar, %displayed-column-center;
-  text-align: center;
-  font-size: variables.$typo-size-small;
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 2px dashed #fff;
-  top: 0;
-  left: 19vw;
-  transform: translate(-31%, -50%);
-  z-index: 2;
-  opacity: 0;
-  backdrop-filter: blur(5px);
-  background-color: rgba(0, 0, 0, 0.662);
-  color: #ffffff !important;
-
-  // Sur petit écran, la bulle de 220x220px est trop grande par rapport à la largeur (~360px)
-  @media (max-width: 412px) {
-    width: 160px;
-    height: 160px;
-    font-size: 0.7rem;
+  &__info {
+    @extend %displayed-row-center-evenly;
+    margin: 120px 0 0 0;
+    height: auto;
+    width: auto;
+    @include mixins.breakpoint(medium) {
+      display: none;
+    }
   }
-
-  &__txt {
-    line-height: 1.3;
+  & .info-txt {
+    @extend %typo-standar;
+    font-size: variables.$typo-size-big;
     color: #fff;
+    margin: auto;
+    width: 8ch;
+    font-weight: 600;
+    letter-spacing: -5px;
+    line-height: 40px;
+    text-transform: uppercase;
+    @include mixins.breakpoint(medium) {
+      margin: auto;
+      font-size: 1rem;
+      letter-spacing: -1px;
+      line-height: 12px;
+    }
+  }
+  & .circuit-svg {
     display: block;
+    height: auto;
+    width: 100vw;
+    aspect-ratio: 1570 / 960;
+    z-index: -1;
+    transform: translateX(-5%);
+    @include mixins.breakpoint(medium) {
+      margin-top: 10vh;
+      z-index: 0;
+    }
+    & .pcb-trace {
+      filter: drop-shadow(0px 0px 3px #fff);
+    }
   }
 }
-.tt-origin-point {
-  top: 56.1%;
-  left: -16.5%;
-  @include mixins.breakpoint(medium) {
-    height: 15vh;
-    top: 71%;
-    left: 57%;
-  }
-}
-.tt-bubble {
-  @extend %typo-standar;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  padding: 8px 14px;
-  border: 2px solid #fff;
-  border-radius: 4px;
-  background: #111;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-
-  @media (max-width: 412px) {
-    padding: 5px 9px;
-    font-size: 0.55rem;
-  }
-
-  @include mixins.breakpoint(medium) {
-    font-size: 0.5rem;
-    z-index: 999;
-  }
-  @include mixins.breakpoint(large) {
-  }
-}
-
 //encadrement de titre //
 .title-frame {
   position: relative;
