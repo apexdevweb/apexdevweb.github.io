@@ -48,6 +48,7 @@ window.addEventListener("DOMContentLoaded", () => {
     SKILLS_EL.forEach((sk_el, index) => {
       const pos = positions[index];
       if (!pos) return;
+      // 1. apparition et dispersion
       tl_sk.fromTo(
         sk_el,
         { top: "50%", left: "50%", xPercent: -50, yPercent: -50, opacity: 0 },
@@ -62,6 +63,7 @@ window.addEventListener("DOMContentLoaded", () => {
         },
         0
       );
+      // 2. brouillage du texte
       tl_sk.to(
         sk_el,
         {
@@ -106,7 +108,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const splitSkills = new SplitText(SKILLS_TITLE, {
     type: "chars, words, lines",
   });
-  
+
   gsap.from(splitSkills.chars, {
     delay: 3.5,
     filter: "blur(25px)",
