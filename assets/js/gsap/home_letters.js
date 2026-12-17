@@ -240,32 +240,6 @@ gsap.from(splitJ.lines, {
   },
   ease: "expo.inOut",
 });
-
-const txtCode = document.querySelectorAll(".code__el");
-let splitk = new SplitText(txtCode, {
-  type: "chars, words, lines",
-});
-gsap.from(splitk.chars, {
-  x: -6,
-  y: -6,
-  transformOrigin: "left bottom",
-  scale: 4,
-  autoAlpha: 0.01,
-  opacity: 0,
-  duration: 9,
-  stagger: {
-    amount: 5.8,
-    from: "random",
-  },
-  scrollTrigger: {
-    trigger: txtCode,
-    start: "top 58%",
-    end: "bottom bottom",
-    scrub: 9,
-    // markers: true,
-  },
-  ease: "expo.inOut",
-});
 const uiTitle = document.querySelectorAll(".title__uixui");
   let splitM = new SplitText(uiTitle, { 
     type: "chars, words, lines" 

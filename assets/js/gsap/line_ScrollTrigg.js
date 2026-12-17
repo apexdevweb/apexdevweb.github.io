@@ -42,7 +42,6 @@ window.addEventListener("DOMContentLoaded", () => {
         pinSpacing: true,
         anticipatePin: 1,
         scrub: 3,
-        markers: true,
       },
     });
 
@@ -104,9 +103,10 @@ window.addEventListener("DOMContentLoaded", () => {
     opacity: 0,
     stagger: 0.01,
   });
-  let splitSkills = new SplitText(SKILLS_TITLE, {
+  const splitSkills = new SplitText(SKILLS_TITLE, {
     type: "chars, words, lines",
   });
+  
   gsap.from(splitSkills.chars, {
     delay: 3.5,
     filter: "blur(25px)",
@@ -115,22 +115,24 @@ window.addEventListener("DOMContentLoaded", () => {
     scaleX: 0,
     duration: 0.6,
     stagger: 0.01,
-  });
-  gsap.to(splitSkills.chars, {
-    filter: "blur(25px)",
-    y: 15,
-    transformOrigin: "bottom",
-    scaleY: 0,
-    duration: 0.6,
-    opacity: 0,
-    stagger: 0.01,
-    scrollTrigger: {
-      trigger: PRIMA_CONTAINER,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: 2,
+    onComplete: () => {
+      gsap.to(splitSkills.chars, {
+        filter: "blur(25px)",
+        y: 15,
+        transformOrigin: "bottom",
+        scaleY: 0,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.01,
+        ease: "expo.inOut",
+        scrollTrigger: {
+          trigger: PRIMA_CONTAINER,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 2,
+        },
+      });
     },
-    ease: "expo.inOut",
   });
   //SPLIT DE TEXT FIN
   // 1. État initial : contour seul, tracé "caché"
